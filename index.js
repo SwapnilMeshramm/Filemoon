@@ -10,6 +10,7 @@ mongoose.connect(process.env.DB)
 // 3. express require
 const express = require('express')
 const {v4: uniqueid} = require('uuid')
+const cors = require("cors")
  
 const multer = require('multer')
 const storage = multer.diskStorage({
@@ -34,7 +35,10 @@ app.listen(process.env.PORT || 8080)
 
 app.use(express.json()) // for parsing application/json
 app.use(express.urlencoded({ extended: true })) // for parsing application/x-www-form-urlencoded
-app.use(express.static("view")) 
+app.use(express.static("view"))
+app.use(cors({
+    origin: 'http://127.0.0.1:5500'
+})) 
 
 app.post("/signup",signup)
 app.post("/login",login)

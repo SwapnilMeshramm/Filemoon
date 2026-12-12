@@ -1,6 +1,10 @@
-const fetchDashboard = (req,res) =>{
+const FileModel = require('../model/file.model')
+const fetchDashboard = async (req,res) =>{
     try{
-        res.send("successs")
+        const reports = await FileModel.aggregate([
+            {$group: {_id: "$type", total: {$sum: 1}}},
+        ])
+        res.status(200).json(reports)
     }
     catch(err)
     {
