@@ -1,3 +1,7 @@
+const toast = new Notyf({
+position: {x:'right', y:'top'}
+})
+
 const signup = async (e) =>{
     try{
          e.preventDefault()
@@ -10,12 +14,16 @@ const signup = async (e) =>{
         password: elements.password.value
     }
     
-   const response = await axios.post('http://127.0.0.1:8080/signup',payload)
-   console.log(response)
+   const {data} = await axios.post('http://127.0.0.1:8080/signup',payload)
+   form.reset()
+   toast.success(data.message)
+   setTimeout(()=>{
+    location.href = "index.html"
+   },2000)
     }
     catch(err)
     {
-        console.log(err.response.data.message)
+        toast.error(err.response ? err.response.data.message : err.message);
     }
    
 }

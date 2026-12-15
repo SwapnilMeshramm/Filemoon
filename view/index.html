@@ -11,6 +11,10 @@
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 </head>
 
 <body>
@@ -21,7 +25,7 @@
                 <h1 class="text-3xl font-semibold ">Filemoon</h1>
             </div>
 
-            <form action="" class="w-full space-y-6">
+            <form action="" class="w-full space-y-6" onsubmit="login(event)">
                 <div class="space-y-1">
                     <label class="text-gray-500 text-[17px] block">Email</label>
                     <input
@@ -54,6 +58,7 @@
             </div>
         </div>
     </div>
+    <script src="./js/login.js"></script>
 </body>
 
 </html>
