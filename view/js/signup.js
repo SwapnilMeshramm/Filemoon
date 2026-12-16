@@ -2,6 +2,15 @@ const toast = new Notyf({
 position: {x:'right', y:'top'}
 })
 
+const checkSession = async()=>{
+    const session = await  getSession()
+    
+    if(session)
+        location.href= "app/dashboard.html"
+}
+
+checkSession()
+
 const signup = async (e) =>{
     try{
          e.preventDefault()
