@@ -8,7 +8,9 @@ mongoose.connect(process.env.DB)
 .then(()=>console.log("connected"))
 
 // 3. express require
+const root = process.cwd()
 const express = require('express')
+const path = require("path")
 const {v4: uniqueid} = require('uuid')
 const cors = require("cors")
  
@@ -41,11 +43,32 @@ app.use(cors({
     origin: 'http://127.0.0.1:5500'
 })) 
 
-app.post("/signup",signup)
-app.post("/login",login)
-app.post("/file", upload.single('file'), createFile)
-app.get("/file",fetchFiles)
-app.delete("/file/:id", deleteFile)
-app.get("/file/download/:id", downloadFile)
-app.get("/dashboard", fetchDashboard)
-app.post('/token/verify', verifyToken)
+// Ui endpoint
+const getPath = (filename)=>{
+    return path.join(root, "view", filename)
+}
+app.get("/signup", (req,res)=>{
+    const p = getPath("signup.html")
+   res.sendFile(p)
+})
+
+app.get("/login", (req,res)=>{
+    const p = getPath("index.html")
+    res.sendFile(p)
+})
+
+app.get("/", (req,res)=>{
+    const p = getPath("index.html")
+    res.sendFile(p)
+})
+
+
+// Api endpoint
+app.post("/api/signup",signup)
+app.post("/api/login",login)
+app.post("/api/file", upload.single('file'), createFile)
+app.get("/api/file",fetchFiles)
+app.delete("/api/file/:id", deleteFile)
+app.get("/api/file/download/:id", downloadFile)
+app.get("/api/dashboard", fetchDashboard)
+app.post('/api/token/verify', verifyToken)
