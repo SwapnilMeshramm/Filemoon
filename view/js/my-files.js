@@ -1,3 +1,5 @@
+axios.defaults.baseURL = SERVER
+
 const toggleDrawer = () => {
   const drawer = document.getElementById("drawer");
     //  const rightValue =  drawer.style.right = drawer.style.right === '-33.33%' ? '0' : '-33.33%';
@@ -18,7 +20,7 @@ const uploadFile = async(e)=>{
     e.preventDefault()
     const form = e.target
     const formData = new FormData(form)
-    const {data} = await axios.post("http://localhost:8080/file", formData)
+    const {data} = await axios.post("/file", formData)
     console.log(data)
   }
   catch(err)

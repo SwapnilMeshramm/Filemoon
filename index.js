@@ -62,6 +62,21 @@ app.get("/", (req,res)=>{
     res.sendFile(p)
 })
 
+app.get("/dashboard", (req,res)=>{
+    const p = getPath("app/dashboard.html")
+    res.sendFile(p)
+})
+
+app.get("/history", (req,res)=>{
+    const p = getPath("app/history.html")
+    res.sendFile(p)
+})
+
+app.get("/files", (req,res)=>{
+    const p = getPath("app/files.html")
+    res.sendFile(p)
+})
+
 
 // Api endpoint
 app.post("/api/signup",signup)
