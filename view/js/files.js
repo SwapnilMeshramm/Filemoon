@@ -1,5 +1,10 @@
 axios.defaults.baseURL = SERVER
 
+const logout = ()=>{
+  localStorage.clear()
+  location.href= "/login"
+}
+
 const toggleDrawer = () => {
   const drawer = document.getElementById("drawer");
     //  const rightValue =  drawer.style.right = drawer.style.right === '-33.33%' ? '0' : '-33.33%';
@@ -19,13 +24,12 @@ const uploadFile = async(e)=>{
   try{
     e.preventDefault()
     const form = e.target
-    const formData = new FormData(form)
-    const {data} = await axios.post("/file", formData)
+    const formdata = new FormData(form)
+    const {data} = await axios.post('/api/file', formdata)
     console.log(data)
   }
   catch(err)
   {
     console.log(err)
-  }
-  
+  } 
 }
