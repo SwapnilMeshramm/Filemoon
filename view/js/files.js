@@ -25,7 +25,17 @@ const uploadFile = async(e)=>{
     e.preventDefault()
     const form = e.target
     const formdata = new FormData(form)
-    const {data} = await axios.post('/api/file', formdata)
+    const options = {
+      onUploadProgress: (e)=>{
+        const loaded = e.loaded
+        const total = e.total
+        const percentageValue = Math.floor((loaded*100)/total)
+        const progress = document.getElementById("progress")
+        progress.style.width = percentageValue + '%'
+        progress.innerHTML = percentageValue + '%'
+      }
+    }
+    const {data} = await axios.post('/api/file', formdata, options)
     console.log(data)
   }
   catch(err)

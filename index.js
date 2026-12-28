@@ -47,7 +47,7 @@ app.use(cors({
 const getPath = (filename)=>{
     return path.join(root, "view", filename)
 }
-app.get("/signup", (req,res)=>{
+app.get("/api/signup", (req,res)=>{
     const p = getPath("signup.html")
    res.sendFile(p)
 })

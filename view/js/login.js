@@ -23,7 +23,7 @@ const login = async (e)=>{
             email:elements.email.value,
             password:elements.password.value
         }
-        const {data} = await axios.post("/login", payload)
+        const {data} = await axios.post("/api/login", payload)
         toast.success(data.message)
         localStorage.setItem("authToken", data.token)
         setTimeout(()=>{
